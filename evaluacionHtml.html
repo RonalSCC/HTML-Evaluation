@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evaluación Práctica – Fundamentos de HTML</title>
+  <meta name="description" content="Evaluación práctica para validar fundamentos de HTML: semántica, listas/enlaces/multimedia, formularios, tablas y accesibilidad base." />
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: rgba(255,255,255,.06);
+      --panel-2: rgba(255,255,255,.085);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --muted-2: rgba(255,255,255,.55);
+      --stroke: rgba(255,255,255,.14);
+      --accent: #7c5cff;
+      --accent-2: #35d0ff;
+      --good: #3ddc97;
+      --warn: #ffcc66;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --max: 980px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      color:var(--text);
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 600px at 15% 0%, rgba(124,92,255,.28), transparent 55%),
+        radial-gradient(900px 520px at 85% 5%, rgba(53,208,255,.22), transparent 60%),
+        radial-gradient(700px 380px at 50% 100%, rgba(61,220,151,.14), transparent 60%),
+        linear-gradient(180deg, #070b14, var(--bg));
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; text-underline-offset: 4px; }
+
+    .container{ width:min(var(--max), 92vw); margin:0 auto; }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7,11,20,.55);
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 220px;
+    }
+
+    .logo{
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.85), transparent 45%),
+        linear-gradient(135deg, rgba(124,92,255,.95), rgba(53,208,255,.85));
+      box-shadow: 0 10px 22px rgba(124,92,255,.18);
+      border: 1px solid rgba(255,255,255,.18);
+      flex: 0 0 auto;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size: 15px;
+      letter-spacing: .2px;
+      line-height: 1.2;
+    }
+    .brand p{
+      margin: 2px 0 0;
+      color: var(--muted-2);
+      font-size: 12.5px;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:10px;
+      padding:0;
+      margin:0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+    }
+
+    nav a:hover{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.10);
+      color: var(--text);
+      transform: translateY(-1px);
+      text-decoration:none;
+    }
+
+    .hero{
+      padding: 34px 0 14px;
+    }
+
+    .hero-card{
+      padding: 26px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(600px 260px at 20% 0%, rgba(124,92,255,.18), transparent 60%),
+        radial-gradient(520px 240px at 80% 20%, rgba(53,208,255,.14), transparent 60%);
+      pointer-events:none;
+    }
+
+    .hero-content{
+      position: relative;
+      display:grid;
+      grid-template-columns: 1.4fr .6fr;
+      gap:18px;
+      align-items: start;
+    }
+
+    .hero h2{
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.15;
+      letter-spacing: .2px;
+    }
+
+    .hero p{
+      margin: 0;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .meta{
+      display:flex;
+      flex-direction: column;
+      gap:10px;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .pill strong{ color: var(--text); font-weight: 600; }
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 4px rgba(124,92,255,.12);
+      flex: 0 0 auto;
+    }
+
+    main{ padding: 18px 0 44px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card{
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.05));
+      box-shadow: 0 10px 22px rgba(0,0,0,.22);
+      overflow:hidden;
+    }
+
+    .card header{
+      position: static;
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+    }
+
+    .card-head{
+      padding: 18px 18px 10px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .card-title{
+      margin:0;
+      font-size: 18px;
+      letter-spacing:.2px;
+      line-height: 1.2;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .badge .dot{ width:8px; height:8px; box-shadow:none; }
+
+    .card-body{ padding: 0 18px 18px; color: var(--muted); }
+
+    .section-subtitle{
+      margin: 14px 0 6px;
+      font-size: 14px;
+      color: var(--text);
+      letter-spacing: .2px;
+    }
+
+    .callout{
+      margin-top: 12px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .list{
+      padding-left: 18px;
+      margin: 8px 0 0;
+    }
+    .list li{ margin: 6px 0; }
+
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.95em;
+      padding: 2px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      color: rgba(255,255,255,.88);
+      white-space: nowrap;
+    }
+
+    footer{
+      border-top: 1px solid var(--stroke);
+      background: rgba(0,0,0,.22);
+      padding: 20px 0;
+      color: var(--muted-2);
+    }
+
+    .foot{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap: wrap;
+    }
+
+    .foot small{ color: var(--muted-2); }
+
+    .kbd{
+      font-size: 12.5px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-bottom-width: 2px;
+      border-radius: 10px;
+      padding: 2px 8px;
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .hero-content{ grid-template-columns: 1fr; }
+      .meta{ flex-direction: row; flex-wrap: wrap; }
+      .pill{ width: auto; }
+      nav ul{ justify-content: flex-start; }
+      .brand{ min-width: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand" aria-label="Encabezado">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Evaluación – Fundamentos de HTML</h1>
+            <p>Semántica • Accesibilidad • Formularios • Tablas</p>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación principal">
+          <ul>
+            <li><a href="#overview">Inicio</a></li>
+            <li><a href="#parte1">Parte 1</a></li>
+            <li><a href="#parte2">Parte 2</a></li>
+            <li><a href="#parte3">Parte 3</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section id="overview" class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div>
+            <h2>🧪 Evaluación Práctica – Fundamentos de HTML</h2>
+            <p>
+              Sigue los enunciados tal cual. El objetivo es validar que puedes construir un documento HTML
+              correcto, semántico y ordenado, usando buenas prácticas.
+            </p>
+
+            <div class="callout" role="note" aria-label="Nota">
+              <strong style="color: rgba(255,255,255,.92);">Importante:</strong>
+              No se evalúa CSS ni JavaScript. El foco es HTML (estructura, semántica, accesibilidad y validaciones nativas).
+            </div>
+          </div>
+
+          <div class="meta" aria-label="Información de la evaluación">
+            <div class="pill"><span class="dot" aria-hidden="true"></span><strong>Duración:</strong> 2 a 3 horas</div>
+            <div class="pill"><span class="dot" aria-hidden="true"></span><strong>Entrega:</strong> carpeta con archivos HTML y recursos</div>
+            <div class="pill"><span class="dot" aria-hidden="true"></span><strong>Tip:</strong> usa <span class="kbd">Ctrl</span> / <span class="kbd">Cmd</span> + <span class="kbd">S</span> seguido de refrescar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="parte1" class="card" aria-labelledby="t-parte1">
+      <header class="card-head">
+        <h3 id="t-parte1" class="card-title">🧩 Parte 1 – Maquetación Semántica</h3>
+        <span class="badge"><span class="dot" aria-hidden="true"></span>Semántica</span>
+      </header>
+      <div class="card-body">
+        <p><strong style="color: rgba(255,255,255,.92);">Objetivo:</strong> Construir una página web usando <strong>HTML5 semántico</strong> de forma correcta.</p>
+
+        <p class="section-subtitle">📌 Enunciado</p>
+        <p>Crea una página HTML para un <strong>sitio personal</strong> que contenga:</p>
+
+        <p class="section-subtitle">Encabezado (<code>header</code>)</p>
+        <ul class="list">
+          <li>Nombre completo</li>
+          <li>Profesión o rol</li>
+          <li>Menú de navegación con enlaces internos a las secciones del sitio</li>
+        </ul>
+
+        <p class="section-subtitle">Contenido principal (<code>main</code>)</p>
+        <p>Debe incluir las siguientes secciones:</p>
+        <ul class="list">
+          <li><strong>Sobre mí</strong></li>
+          <li><strong>Experiencia</strong></li>
+          <li><strong>Proyectos</strong></li>
+        </ul>
+        <p>Cada sección debe tener un título y contenido descriptivo.</p>
+
+        <p class="section-subtitle">Pie de página (<code>footer</code>)</p>
+        <ul class="list">
+          <li>Información de contacto</li>
+          <li>Año actual</li>
+        </ul>
+
+        <p class="section-subtitle">Reglas</p>
+        <ul class="list">
+          <li>Usa etiquetas semánticas de HTML5</li>
+          <li>Evita usar <code>div</code> si existe una etiqueta semántica adecuada</li>
+          <li>El documento debe estar bien indentado y ordenado</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="parte2" class="card" aria-labelledby="t-parte2">
+      <header class="card-head">
+        <h3 id="t-parte2" class="card-title">🧩 Parte 2 – Listas, Enlaces y Multimedia</h3>
+        <span class="badge"><span class="dot" aria-hidden="true"></span>Contenido</span>
+      </header>
+      <div class="card-body">
+        <p><strong style="color: rgba(255,255,255,.92);">Objetivo:</strong> Usar correctamente listas, enlaces, imágenes y contenido multimedia.</p>
+
+        <p class="section-subtitle">📌 Enunciado</p>
+        <p>Dentro de la sección <strong>Proyectos</strong>:</p>
+
+        <ol class="list">
+          <li>
+            Crea una lista con <strong>al menos 3 proyectos</strong>, donde cada proyecto tenga:
+            <ul class="list">
+              <li>Nombre</li>
+              <li>Descripción corta</li>
+              <li>Enlace externo (que se abra en una nueva pestaña)</li>
+            </ul>
+          </li>
+          <li>
+            Agrega una imagen representativa para cada proyecto:
+            <ul class="list">
+              <li>Con atributo <code>alt</code> descriptivo</li>
+              <li>Optimizada para la web</li>
+            </ul>
+          </li>
+          <li>
+            Incluye al menos uno de los siguientes elementos:
+            <ul class="list">
+              <li>Un video</li>
+              <li>Un audio</li>
+            </ul>
+            <p style="margin:8px 0 0; color: var(--muted-2);">(Puede ser contenido local o de ejemplo)</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="parte3" class="card" aria-labelledby="t-parte3">
+      <header class="card-head">
+        <h3 id="t-parte3" class="card-title">🧩 Parte 3 – Formularios y Tablas</h3>
+        <span class="badge"><span class="dot" aria-hidden="true"></span>Form + Table</span>
+      </header>
+      <div class="card-body">
+        <p><strong style="color: rgba(255,255,255,.92);">Objetivo:</strong> Construir un formulario funcional y una tabla correctamente estructurada.</p>
+
+        <p class="section-subtitle">📌 Formulario de contacto</p>
+        <p>Crea una sección llamada <strong>Contacto</strong> con un formulario que incluya:</p>
+        <ul class="list">
+          <li>Nombre</li>
+          <li>Correo electrónico</li>
+          <li>Tipo de mensaje (<code>select</code>)</li>
+          <li>Aceptación de términos (<code>checkbox</code>)</li>
+          <li>Botón de envío</li>
+        </ul>
+
+        <p class="section-subtitle">Reglas del formulario</p>
+        <ul class="list">
+          <li>Todos los campos deben tener su respectivo <code>label</code></li>
+          <li>Usa tipos de input correctos</li>
+          <li>Aplica validaciones nativas de HTML (<code>required</code>, <code>minlength</code>, etc.)</li>
+        </ul>
+
+        <p class="section-subtitle">📊 Tabla de experiencia</p>
+        <p>
+          Crea una tabla que muestre información de tu experiencia en desarrollo con las siguientes columnas:
+        </p>
+        <ul class="list">
+          <li>Nombre de la habilidad (CSS, HTML, etc.)</li>
+          <li>Tiempo de ejecución (cuánto tiempo llevas practicando esa habilidad)</li>
+          <li>Año de aprendizaje</li>
+        </ul>
+
+        <p class="section-subtitle">La tabla debe usar</p>
+        <ul class="list">
+          <li><code>caption</code></li>
+          <li><code>thead</code></li>
+          <li><code>tbody</code></li>
+          <li><code>th</code> para encabezados</li>
+        </ul>
+
+        <div class="callout" role="note" aria-label="Pista">
+          Pista: si usas enlaces con <code>target="_blank"</code>, recuerda añadir <code>rel="noopener noreferrer"</code>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <small>© <span id="year"></span> · Evaluación práctica</small>
+        <small>Hecho para imprimir o enviar como archivo <code>.html</code></small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Solo para mostrar el año actual en el footer de esta hoja de instrucciones.
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

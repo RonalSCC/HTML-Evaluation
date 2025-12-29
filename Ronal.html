@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Ronal Castaño | Desarrollador</title>
+        <meta name="description" content="Portafolio personal de Ronal Castaño, desarrollador de software con experiencia en proyectos web y empresariales.">
+    </head>
+    <body>
+        <header>
+            <h1> Ronal Castaño</h1>
+            <p> Desarrollador Master</p>
+
+            <nav aria-label="Navegación principal">
+                <ul>
+                    <li>
+                        <a href="#AboutMe">Sobre me</a>
+                    </li>
+                    <li>
+                        <a href="#Experience">Experiencia</a>
+                    </li>
+                    <li>
+                        <a href="#Projects">Projects</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <hr>
+        <main>
+            <article id="AboutMe">
+
+                <h2>¿Quién soy?</h2>
+                <p>
+                    Soy un desarrollador con experiencia de 8 años en el campo, me he enfrentado a lenguajes como php, sql, c#, js y demás. 
+                    <br>
+                    Soy fullstack y ultimamente Technical Coach en la empresa Sincosoft.
+                </p>
+                <section>
+                    <h2>Mis proyectos</h2>
+                    <p>He estado en tantas cosas que ya ni lo recuerdo.</p>
+                    <p>Algunos de los proyectos destacados pueden ser los siguientes:</p>
+                    <ul>
+                        <li>
+                            <p>
+                                Pagina HTML empresa de cobranzas: <a href="https://www.cobranzasgerc.com/" target="_blank" rel="noopener noreferrer">GERC</a>
+                                <br> 
+                                <i>Esta fue mi primer pagina HTML siendo practicante (tenía CSS, lo aprenderá pronto).</i>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Chat de siniestros en SIES: <a href="https://aseguradorasolidaria.com.co/" target="_blank" rel="noopener noreferrer">Chat Aseguradora solidaria</a>
+                                <br>
+                                <i>EL chat que sale abajo y va ha Whatsapp lo hice yo solo. Probablemente fui una de las primeras personas en emplear esa tecnica en Colombia (hablo de hace como 5 años ya de eso).</i>
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Software en Sinco ERP. He hecho tanto en la empresa donde estoy actualmente, debe haber un video de alguna cosa que haya salido al cliente, lo comparto aquí.
+                            </p>
+                            <br>
+                            <figure>
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/LVC-KdbF27M?si=7tM-r9XEqZDotboQ&amp;start=97" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                <figcaption>Demostración de funcionalidad desarrollada para clientes de Sinco ERP.</figcaption>
+                            </figure>
+                        </li>
+                    </ul>
+                </section>
+            </article>
+            <section id="Experience">
+                <h2>Experiencia</h2>
+                <p>Al final, tener experiencia no es saber emplear un lenguaje, sino aplicarlo a la vida real, eso es lo unico que nos da la experiencia, muchos se equivocan y piensan que dominar algo es tener experiencia en ello.</p>
+                <p>Mi experiencia es larga y amplia en muchas cosas, pero esto no es una hoja de vida, así que solo diré que sé hacer software, de calidad, que se venda y que se mantenga. Con eso estoy seguro que ya digo todo. </p>
+            
+                <section>
+                    <table border="1">
+                        <caption>Resumen de habilidades</caption>
+                        
+                        <thead>
+                            <tr>
+                                <th scope="col">Habilidad</th>
+                                <th scope="col">Tiempo de ejecución</th>
+                                <th scope="col">Año de aprendizaje</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>HTML</td>
+                                <td>8 Años</td>
+                                <td>2018</td>
+                            </tr>
+                            <tr>
+                                <td>C#</td>
+                                <td>6 Años</td>
+                                <td>2020</td>
+                            </tr>
+                            <tr>
+                                <td>JS</td>
+                                <td>6 Años</td>
+                                <td>2020</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+
+
+            <section id="Projects">
+                <h2>Contacto</h2>
+
+                <form action="#">
+                    <div>
+                        <label for="name">Nombre:</label>
+                        <input id="name" required name="name" type="text" autocomplete="name">
+                    </div>
+                    <br>
+                    <div>
+                        <label for="phone">Telefono:</label>
+                        <input 
+                            type="tel" 
+                            required 
+                            id="phone" 
+                            name="phone"
+                            maxlength="10"
+                            autocomplete="tel"
+                            >
+                    </div>
+                    <br>
+                    <div>
+                        <label for="email">Correo:</label>
+                        <input type="email" required name="email" id="email" autocomplete="email">
+                    </div>
+                    <br>
+                    <div>
+                        <label for="tipo">Tipo de servicio:</label>
+                        <select name="tipo" id="tipo" required>
+                            <option value="freelance">Freelance</option>
+                            <option value="software">Software a la medida</option>
+                            <option value="pasarela">Pasarela de pagos</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div>
+                        <label>
+                            <input type="checkbox" name="terms" required>
+                            Acepto los términos y condiciones
+                        </label>
+                    </div>
+                    <br>
+                    <button type="submit">Enviar</button>
+                </form>
+            </section>
+        </main>
+        <hr>
+
+        <footer>
+            <div>
+                <h2>Ronal Castaño</h2>
+                <p>Desarrollador master/freelancer</p>
+                <p>Tel: 3016373168</p>
+                <p>Correo: Ronalch1999@gmail.com</p>
+            </div>
+            
+            <p><i>Contactese para más información de servicios de software, tales como: Paginas web, software a la medida, pasarelas de pagos y lo que se le ocurra.</i></p>
+            <b><i>2025 (casi 2026)</i></b>
+        </footer>
+    </body>
+    
+</html>
